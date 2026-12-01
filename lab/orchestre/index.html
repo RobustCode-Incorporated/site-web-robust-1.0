@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robust Lab 01 · Le prompt ORCHESTRE | ROBUST CODE</title>
+<meta name="description" content="Le prompt qui installe un orchestrateur d'entreprise piloté depuis Telegram : missions, encaissements Stripe, rapport quotidien. Robust Lab, épisode 01.">
+<link rel="icon" href="/assets/images/logo.png">
+<meta property="og:title" content="Robust Lab 01 · Le prompt ORCHESTRE">
+<meta property="og:description" content="Pilote ton entreprise depuis Telegram. Le prompt complet, gratuit.">
+<meta property="og:image" content="/lab/orchestre/cover.jpg">
+<style>
+:root { --ink:#060606; --lime:#C8FF2E; --grey:#9a9a9a; --line:#232323; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--ink); color:#f2f2f2; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; }
+a { color:var(--lime); }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; font-family:Menlo, monospace; font-size:14px; letter-spacing:.08em; }
+header b { color:var(--lime); font-weight:normal; }
+.hero { display:grid; grid-template-columns:1fr 300px; gap:36px; align-items:center; padding:30px 0 40px; }
+.kick { font-family:Menlo, monospace; color:var(--lime); font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+h1 { font-family:"Arial Black", system-ui, sans-serif; font-size:44px; line-height:1.02; margin:14px 0 16px; letter-spacing:-.02em; }
+h1 span { color:var(--lime); }
+.lead { color:#cfcfcf; font-size:18px; }
+video { width:100%; border-radius:18px; border:1px solid var(--line); background:#000; }
+h2 { font-size:24px; margin:44px 0 14px; }
+ol.steps { margin-left:20px; color:#d8d8d8; }
+ol.steps li { margin:8px 0; }
+.box { position:relative; border:1px solid var(--line); border-radius:16px; background:#0e0e0e; }
+.box pre { white-space:pre-wrap; font-family:Menlo, monospace; font-size:13.5px; line-height:1.6; padding:22px; max-height:520px; overflow:auto; color:#e6e6e6; }
+.bar { display:flex; gap:10px; justify-content:flex-end; padding:12px 14px; border-bottom:1px solid var(--line); }
+button, .btn { font:inherit; cursor:pointer; border-radius:999px; border:1px solid var(--lime); background:var(--lime); color:#000; padding:9px 18px; font-size:14px; text-decoration:none; display:inline-block; }
+.ghost { background:transparent; color:var(--lime); }
+.rule { display:flex; gap:12px; flex-wrap:wrap; margin:10px 0 0; }
+.rule span { border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:14px; color:#d8d8d8; }
+form { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+input[type=email] { flex:1; min-width:220px; font:inherit; padding:11px 16px; border-radius:999px; border:1px solid var(--line); background:#111; color:#fff; }
+.hp { position:absolute; left:-9999px; }
+#msg { margin-top:10px; color:var(--grey); font-size:14px; min-height:20px; }
+.cta { margin:48px 0 30px; padding:26px; border-radius:18px; border:1px solid var(--lime); }
+footer { color:#777; font-size:13px; padding:30px 0 50px; border-top:1px solid var(--line); margin-top:40px; }
+@media (max-width:720px) { .hero { grid-template-columns:1fr; } h1 { font-size:34px; } .hero video { max-width:320px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span>ROBUST <b>LAB</b></span><a href="https://www.instagram.com/robust_code/">@robust_code</a></header>
+
+  <section class="hero">
+    <div>
+      <div class="kick">Robust Lab · épisode 01</div>
+      <h1>Pilote ton entreprise <span>depuis Telegram.</span></h1>
+      <p class="lead">Voici le prompt complet qui installe le même orchestrateur que le nôtre : tes missions, l'argent encaissé sur Stripe et un rapport chaque matin, dans une conversation Telegram. Gratuit, à copier.</p>
+      <div class="rule"><span>L'IA propose</span><span>Le code vérifie</span><span>L'humain décide</span></div>
+    </div>
+    <video src="/lab/orchestre/episode-01.mp4" poster="/lab/orchestre/cover.jpg" controls playsinline preload="none"></video>
+  </section>
+
+  <h2>1. Copie le prompt</h2>
+  <div class="box">
+    <div class="bar"><a class="btn ghost" href="/lab/orchestre/prompt-orchestre.md" download>Télécharger (.md)</a><button id="copy">Copier le prompt</button></div>
+    <pre id="prompt">Tu es mon ingénieur. Construis un orchestrateur d&#x27;entreprise piloté depuis Telegram.
+
+## Ce qu&#x27;il doit faire
+1. Un bot Telegram qui ne répond qu&#x27;à moi. Appairage : la première personne qui envoie `/start &lt;CODE&gt;` (CODE dans la
+   variable TELEGRAM_PAIR_CODE) devient la seule autorisée. Tout autre compte reçoit « Accès réservé ».
+2. Des missions (tâches) en base : moteur, agent responsable, titre, statut (à faire, en cours, bloquée, faite, échec),
+   priorité, critère de réussite, critère d&#x27;arrêt.
+3. Les commandes : `/rapport` (rapport du jour), `/missions` (missions ouvertes avec des boutons « Fait »),
+   `/encaisse` (argent encaissé), `/ajoute &lt;texte&gt;` (nouvelle mission), `/passage` (lancer un passage maintenant).
+4. Un passage quotidien (cron Vercel, 1 fois par jour) qui : reprend les tâches interrompues (bail expiré), exécute les
+   missions automatiques dues, relance les échecs avec un délai croissant (15 min, 1 h, 4 h) puis les marque en échec
+   après 3 essais, marque « bloquée » une mission à qui il manque une clé ou une validation, et m&#x27;envoie le rapport
+   du jour sur Telegram.
+5. L&#x27;argent encaissé vient uniquement de Stripe, par webhook (signature vérifiée sur le corps brut), un enregistrement
+   par paiement (idempotent), les remboursements en négatif. Jamais de chiffre estimé.
+6. Les questions libres sont envoyées à Claude avec les faits de la base (encaissé, missions ouvertes) et il répond en
+   2 à 4 phrases, dans la langue de ma question. Sans clé Anthropic, le bot le dit et ne répond qu&#x27;aux commandes.
+
+## Les règles
+- L&#x27;IA propose, le code vérifie, l&#x27;humain décide : le bot n&#x27;envoie aucun e-mail à un client, ne paie rien, ne publie rien.
+- Le webhook Telegram vérifie l&#x27;en-tête `X-Telegram-Bot-Api-Secret-Token`. Tous les secrets sont dans les variables
+  d&#x27;environnement, jamais dans le code.
+- Les dates des tâches viennent de l&#x27;horloge de l&#x27;application, pas de la base, pour que les tests soient fiables.
+
+## La technique
+- Fonctions Vercel en JavaScript (ESM), base Neon Postgres avec `@neondatabase/serverless`, SDK officiel
+  `@anthropic-ai/sdk` pour Claude. Pas de framework.
+- Fichiers : `api/telegram.js` (webhook), `api/tick.js` (cron, protégé par CRON_SECRET), `api/stripe-webhook.js`,
+  `api/telegram-setup.js` (branche le webhook et enregistre les commandes), `db/*.sql` (migrations), `lib/`.
+- Tests avec `node --test` : logique pure (relances, conversion de devises, rapport) et un test d&#x27;intégration sur une
+  branche Neon de test, jamais sur la production.
+- Variables : DATABASE_URL, CRON_SECRET, ORCH_ADMIN_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET,
+  TELEGRAM_PAIR_CODE, STRIPE_WEBHOOK_SECRET, ANTHROPIC_API_KEY (avec une limite de dépense mensuelle).
+
+## Livraison
+Écris le code et les tests, fais-les passer, puis donne-moi la liste exacte des étapes : créer le bot avec @BotFather,
+créer le projet Neon, déployer sur Vercel, ajouter les variables, appeler `/api/telegram-setup`, envoyer `/start &lt;CODE&gt;`.</pre>
+  </div>
+
+  <h2>2. Lance-le</h2>
+  <ol class="steps">
+    <li>Ouvre un dossier vide avec Claude Code (ou ton agent de code) et colle le prompt.</li>
+    <li>Laisse-le écrire le code et les tests, puis suis la liste d'étapes qu'il te donne : bot @BotFather, base Neon, déploiement Vercel.</li>
+    <li>Ajoute une clé Anthropic avec une limite de dépense mensuelle, pour que le bot réponde à tes questions.</li>
+    <li>Envoie <code>/start</code> suivi de ton code au bot : il ne répondra plus qu'à toi.</li>
+  </ol>
+
+  <h2>3. Reçois les prochaines ressources</h2>
+  <p class="lead">Un épisode du Laboratoire par semaine : une automatisation testée, son prompt, ses limites. Désinscription en un clic.</p>
+  <form id="nl" novalidate>
+    <input type="email" id="email" placeholder="ton@email.com" autocomplete="email" required>
+    <input class="hp" type="text" id="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Je m'inscris</button>
+  </form>
+  <div id="msg" role="status"></div>
+
+  <div class="cta">
+    <div class="kick">Tu préfères qu'on l'installe pour toi ?</div>
+    <h2 style="margin-top:8px">Nous automatisons les départements de ton entreprise.</h2>
+    <p class="lead" style="margin-bottom:16px">Un audit de 20 minutes pour trouver le département qui te coûte le plus, puis un pilote de 3 semaines avec un résultat mesuré.</p>
+    <a class="btn" href="https://rdv.robust-code.com">Réserver mon audit de 20 minutes</a>
+  </div>
+
+  <footer>Robust Code · Robust Lab. La voix et le personnage des vidéos sont générés par IA (voix de synthèse). Les écrans de la vidéo utilisent des données d'exemple.</footer>
+</div>
+<script>
+const t0 = Date.now();
+document.getElementById('copy').onclick = async (e) => {
+  try { await navigator.clipboard.writeText(document.getElementById('prompt').innerText); e.target.textContent = 'Copié !'; }
+  catch { e.target.textContent = 'Sélectionne le texte ci-dessous'; }
+  setTimeout(() => e.target.textContent = 'Copier le prompt', 2500);
+};
+document.getElementById('nl').onsubmit = async (e) => {
+  e.preventDefault();
+  const m = document.getElementById('msg'); m.textContent = 'Envoi…';
+  try {
+    const r = await fetch('/api/newsletter', { method:'POST', headers:{ 'content-type':'application/json' },
+      body: JSON.stringify({ email: document.getElementById('email').value.trim(), lang:'fr', company_website: document.getElementById('company_website').value, elapsed: Date.now() - t0, source:'lab-01-orchestre' }) });
+    const b = await r.json().catch(() => ({}));
+    m.textContent = b.ok ? 'C\'est presque fini : clique sur le lien de confirmation que nous venons de t\'envoyer.' : (b.error === 'email' ? 'Cette adresse ne semble pas valide.' : 'Inscription indisponible pour le moment, réessaie plus tard.');
+  } catch { m.textContent = 'Inscription indisponible pour le moment, réessaie plus tard.'; }
+};
+</script>
+</body>
+</html>
