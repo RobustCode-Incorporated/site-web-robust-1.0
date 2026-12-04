@@ -31,6 +31,7 @@ const translations = {
         legalNotice: "Legal Notice",
         privacyPolicy: "Privacy Policy",
         cookiePolicy: "Cookie Policy",
+        cookieSettings: "Cookie settings",
         termsUse: "Terms of Use",
         termsConditions: "Terms & Conditions",
         rights: "All Rights Reserved"
@@ -561,7 +562,7 @@ const translations = {
         intro: "This policy explains what personal data ROBUST CODE S.A.R.L collects, why we collect it, and how you can control it.",
         s1: { heading: "Information We Collect", body: "We collect information you provide directly, such as your name and email when you contact us, along with limited technical data like browser type and pages visited." },
         s2: { heading: "How We Use Information", body: "Information is used to respond to inquiries, deliver contracted services, and improve the reliability of our website and products." },
-        s3: { heading: "Sharing & Disclosure", body: "We do not sell personal data. We share it only with service providers who support our operations, under contractual confidentiality obligations, or when required by law." },
+        s3: { heading: "Sharing & Disclosure", body: "We do not sell personal data. We share it only with service providers who support our operations, under contractual confidentiality obligations, or when required by law. With your consent only, ZoomInfo (United States) processes the network address of your visit to identify the company it comes from; see our Cookie Policy." },
         s4: { heading: "Data Retention", body: "We retain personal data only as long as necessary for the purpose it was collected for, or as required by applicable law." },
         s5: { heading: "Your Rights", body: "Depending on your jurisdiction, you may have the right to access, correct, delete, or export your data. Contact privacy@robust-code.com to exercise these rights." },
         s6: { heading: "YouTube API Services", p1: "ROBUST CODE uses YouTube API Services only to upload and schedule videos on its own YouTube channel (Robust Code SARL), through an internal tool operated by our team. The tool does not access, collect, store or share data from any other YouTube user or channel.", p2: "Data used: the authorization granted by our own channel account (stored only on our company computer), and the titles, descriptions, tags and publication dates of our own videos. Read access is limited to confirming the status of our own uploads.", p3: "By using YouTube features connected to our services, you agree to be bound by the YouTube Terms of Service. Google's handling of data is described in the Google Privacy Policy.", p4: "Revoking access and deletion: access can be revoked at any time from the Google security settings page. When access is revoked, or on request to privacy@robust-code.com, we delete the stored authorization tokens within 7 days. We keep no other data obtained through YouTube API Services." }
@@ -569,12 +570,13 @@ const translations = {
       cookiePolicy: {
         eyebrow: "Legal",
         title: "Cookie Policy",
-        updated: "Last updated: August 2026",
-        intro: "This site uses a limited set of cookies to remember your preferences and understand how the site is used.",
+        updated: "Last updated: December 2026",
+        intro: "This site uses a limited set of cookies. Only strictly necessary ones run without your consent; everything else waits for your choice in the cookie banner.",
         s1: { heading: "What Are Cookies", body: "Cookies are small text files stored on your device that let a website recognize your browser across visits." },
-        s2: { heading: "How We Use Cookies", body: "We use strictly necessary cookies to keep the site functional (such as remembering your language choice) and, where enabled, analytics cookies to understand aggregate usage patterns." },
-        s3: { heading: "Managing Preferences", body: "You can control or delete cookies through your browser settings at any time; disabling non-essential cookies will not affect core site functionality." },
-        s4: { heading: "Third-Party Cookies", body: "Some embedded content, such as social media links, may set their own cookies governed by that third party's own policy." }
+        s2: { heading: "How We Use Cookies", body: "Strictly necessary (always on): your language choice (rc-lang) and your consent record (rc-consent, kept 6 months). Vercel Web Analytics counts page views without cookies and without identifying you." },
+        s3: { heading: "Managing Preferences", body: "Optional categories are off until you accept them. You can change or withdraw your choice at any time with the button below or the Cookie settings link in the footer; withdrawing deletes the related cookies. You can also delete cookies in your browser settings." },
+        s4: { heading: "Third-Party Cookies", body: "Some embedded content, such as social media links, may set their own cookies governed by that third party's own policy." },
+        s5: { heading: "Optional Categories", analytics: "Audience measurement: our own CRM (Robust Customer Management) records visits, landing page, referrer and campaign parameters. Cookies _crm_v and _crm_fs, 13 months. It respects Do Not Track and Global Privacy Control.", zoominfo: "Company identification: ZoomInfo WebSights (ZoomInfo Technologies, United States) matches the network address of your visit to a company name, sector and size, so we know which organisations take an interest in our services. It does not tell us who you are personally. ZoomInfo may set its own identifiers. Data may be transferred to the United States under ZoomInfo's transfer safeguards.", manage: "Manage cookie preferences" }
       },
       termsUse: {
         eyebrow: "Legal",
@@ -628,6 +630,7 @@ const translations = {
         legalNotice: "Mentions légales",
         privacyPolicy: "Politique de confidentialité",
         cookiePolicy: "Politique de cookies",
+        cookieSettings: "Paramètres cookies",
         termsUse: "Conditions d'utilisation",
         termsConditions: "Conditions générales",
         rights: "Tous droits réservés"
@@ -1158,7 +1161,7 @@ const translations = {
         intro: "Cette politique explique quelles données personnelles ROBUST CODE S.A.R.L collecte, pourquoi nous les collectons, et comment vous pouvez les maîtriser.",
         s1: { heading: "Informations que nous collectons", body: "Nous collectons les informations que vous nous fournissez directement, comme votre nom et votre e-mail lors d'un contact, ainsi que des données techniques limitées comme le type de navigateur et les pages visitées." },
         s2: { heading: "Utilisation des informations", body: "Les informations sont utilisées pour répondre aux demandes, fournir les services contractés et améliorer la fiabilité de notre site et de nos produits." },
-        s3: { heading: "Partage et divulgation", body: "Nous ne vendons pas de données personnelles. Nous ne les partageons qu'avec des prestataires qui soutiennent nos opérations, sous obligation contractuelle de confidentialité, ou lorsque la loi l'exige." },
+        s3: { heading: "Partage et divulgation", body: "Nous ne vendons pas de données personnelles. Nous ne les partageons qu'avec des prestataires qui soutiennent nos opérations, sous obligation contractuelle de confidentialité, ou lorsque la loi l'exige. Uniquement avec votre accord, ZoomInfo (États-Unis) traite l'adresse réseau de votre visite pour identifier l'entreprise d'où elle provient ; voir notre politique cookies." },
         s4: { heading: "Conservation des données", body: "Nous conservons les données personnelles uniquement le temps nécessaire à la finalité pour laquelle elles ont été collectées, ou selon les exigences légales applicables." },
         s5: { heading: "Vos droits", body: "Selon votre juridiction, vous pouvez disposer d'un droit d'accès, de rectification, de suppression ou d'export de vos données. Contactez privacy@robust-code.com pour exercer ces droits." },
         s6: { heading: "Services API YouTube", p1: "ROBUST CODE utilise les services API YouTube uniquement pour importer et programmer des vidéos sur sa propre chaîne YouTube (Robust Code SARL), via un outil interne utilisé par notre équipe. L'outil n'accède à aucune donnée d'un autre utilisateur ou d'une autre chaîne YouTube, et n'en collecte, n'en conserve ni n'en partage aucune.", p2: "Données utilisées : l'autorisation accordée par le compte de notre propre chaîne (conservée uniquement sur l'ordinateur de l'entreprise), ainsi que les titres, descriptions, mots-clés et dates de publication de nos propres vidéos. La lecture se limite à vérifier le statut de nos propres envois.", p3: "En utilisant des fonctionnalités YouTube liées à nos services, vous acceptez les Conditions d'utilisation de YouTube. Le traitement des données par Google est décrit dans les Règles de confidentialité de Google.", p4: "Révocation et suppression : l'accès peut être révoqué à tout moment depuis les paramètres de sécurité Google. En cas de révocation, ou sur demande à privacy@robust-code.com, nous supprimons les jetons d'autorisation conservés sous 7 jours. Nous ne conservons aucune autre donnée obtenue via les services API YouTube." }
@@ -1166,12 +1169,13 @@ const translations = {
       cookiePolicy: {
         eyebrow: "Juridique",
         title: "Politique de cookies",
-        updated: "Dernière mise à jour : août 2026",
-        intro: "Ce site utilise un nombre limité de cookies pour mémoriser vos préférences et comprendre l'usage du site.",
+        updated: "Dernière mise à jour : décembre 2026",
+        intro: "Ce site utilise un nombre limité de cookies. Seuls les cookies strictement nécessaires fonctionnent sans votre accord ; tout le reste attend votre choix dans le bandeau cookies.",
         s1: { heading: "Qu'est-ce qu'un cookie", body: "Les cookies sont de petits fichiers texte stockés sur votre appareil qui permettent à un site de reconnaître votre navigateur d'une visite à l'autre." },
-        s2: { heading: "Notre usage des cookies", body: "Nous utilisons des cookies strictement nécessaires au fonctionnement du site (comme la mémorisation de votre choix de langue) et, lorsqu'ils sont activés, des cookies analytiques pour comprendre les tendances d'usage agrégées." },
-        s3: { heading: "Gérer vos préférences", body: "Vous pouvez contrôler ou supprimer les cookies via les paramètres de votre navigateur à tout moment ; désactiver les cookies non essentiels n'affecte pas les fonctionnalités principales du site." },
-        s4: { heading: "Cookies tiers", body: "Certains contenus intégrés, comme les liens vers les réseaux sociaux, peuvent déposer leurs propres cookies, régis par la politique de ce tiers." }
+        s2: { heading: "Notre usage des cookies", body: "Strictement nécessaires (toujours actifs) : votre choix de langue (rc-lang) et l'enregistrement de votre consentement (rc-consent, conservé 6 mois). Vercel Web Analytics compte les pages vues sans cookie et sans vous identifier." },
+        s3: { heading: "Gérer vos préférences", body: "Les catégories optionnelles restent désactivées tant que vous ne les acceptez pas. Vous pouvez modifier ou retirer votre choix à tout moment avec le bouton ci-dessous ou le lien Paramètres cookies en bas de page ; le retrait supprime les cookies concernés. Vous pouvez aussi supprimer les cookies dans votre navigateur." },
+        s4: { heading: "Cookies tiers", body: "Certains contenus intégrés, comme les liens vers les réseaux sociaux, peuvent déposer leurs propres cookies, régis par la politique de ce tiers." },
+        s5: { heading: "Catégories optionnelles", analytics: "Mesure d'audience : notre propre CRM (Robust Customer Management) enregistre les visites, la page d'arrivée, le site d'origine et les paramètres de campagne. Cookies _crm_v et _crm_fs, 13 mois. Il respecte Do Not Track et Global Privacy Control.", zoominfo: "Identification de l'entreprise : ZoomInfo WebSights (ZoomInfo Technologies, États-Unis) associe l'adresse réseau de votre visite à un nom d'entreprise, un secteur et une taille, afin que nous sachions quelles organisations s'intéressent à nos services. Il ne nous dit pas qui vous êtes personnellement. ZoomInfo peut déposer ses propres identifiants. Les données peuvent être transférées aux États-Unis selon les garanties de transfert de ZoomInfo.", manage: "Gérer mes préférences cookies" }
       },
       termsUse: {
         eyebrow: "Juridique",
