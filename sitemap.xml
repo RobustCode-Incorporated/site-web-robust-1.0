@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.robust-code.com/</loc>
     <changefreq>weekly</changefreq>
@@ -244,5 +244,101 @@
     <lastmod>2026-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/videos/ai-skills-narrated-video-reports/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/insights/ai-skills-narrated-video-reports.jpg</video:thumbnail_loc>
+      <video:title>Three AI Skills Behind Our Narrated Video Reports</video:title>
+      <video:description>See how evidence, a consent-based cloned voice and animation turn a monthly report into a narrated film.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/ai-skills-narrated-video-reports.mp4</video:content_loc>
+      <video:duration>148</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/fr/videos/ai-skills-narrated-video-reports/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/insights/ai-skills-narrated-video-reports.jpg</video:thumbnail_loc>
+      <video:title>Trois compétences IA derrière nos rapports vidéo narrés</video:title>
+      <video:description>Découvrez comment les preuves, une voix clonée avec consentement et l'animation transforment un rapport mensuel en film narré.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/ai-skills-narrated-video-reports.mp4</video:content_loc>
+      <video:duration>148</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/videos/automated-video-reports/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/services/video-reports-cover.jpg</video:thumbnail_loc>
+      <video:title>Automated Video Reports</video:title>
+      <video:description>Discover how ROBUST CODE turns business data into narrated, animated video reports.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/automated-video-reports.mp4</video:content_loc>
+      <video:duration>84</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/fr/videos/automated-video-reports/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/services/video-reports-cover.jpg</video:thumbnail_loc>
+      <video:title>Rapports vidéo automatisés</video:title>
+      <video:description>Découvrez comment ROBUST CODE transforme les données d'entreprise en rapports vidéo narrés et animés.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/automated-video-reports.mp4</video:content_loc>
+      <video:duration>84</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/videos/rem-salon-edition-demo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/rem-salon/demo-poster.jpg</video:thumbnail_loc>
+      <video:title>REM Salon Edition: Demonstration</video:title>
+      <video:description>Watch a demonstration of salon management from online booking to payroll using a fictional salon.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/rem-salon-edition-demo.mp4</video:content_loc>
+      <video:duration>151</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/fr/videos/rem-salon-edition-demo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/rem-salon/demo-poster.jpg</video:thumbnail_loc>
+      <video:title>REM édition salon : démonstration</video:title>
+      <video:description>Découvrez une démonstration de gestion de salon, de la réservation en ligne aux salaires, avec un salon fictif.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/rem-salon-edition-demo.mp4</video:content_loc>
+      <video:duration>151</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/videos/robust-clip-presentation/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/services/robust-clip-presentation-poster.jpg</video:thumbnail_loc>
+      <video:title>Robust Clip: Product Presentation</video:title>
+      <video:description>See how Robust Clip turns long videos into short clips ready to review and share.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/robust-clip-presentation.mp4</video:content_loc>
+      <video:duration>99</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.robust-code.com/fr/videos/robust-clip-presentation/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.robust-code.com/assets/images/services/robust-clip-presentation-poster.jpg</video:thumbnail_loc>
+      <video:title>Robust Clip : présentation du produit</video:title>
+      <video:description>Découvrez comment Robust Clip transforme des vidéos longues en clips courts à vérifier et partager.</video:description>
+      <video:content_loc>https://www.robust-code.com/assets/videos/robust-clip-presentation.mp4</video:content_loc>
+      <video:duration>99</video:duration>
+    </video:video>
   </url>
 </urlset>

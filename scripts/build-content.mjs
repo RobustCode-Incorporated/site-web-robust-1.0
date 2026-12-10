@@ -285,7 +285,7 @@ function writeFile(relPath, content) {
 // to reach the repo root from the output file's directory. `lang` ('en' |
 // 'fr') picks the nav/footer copy; `alternateLinks` adds hreflang tags.
 // ---------------------------------------------------------------------------
-function renderPage({ title, description, canonicalPath, ogImage, ogImageWidth = 500, ogImageHeight = 500, depth, bodyMain, jsonLd = [], lang = "en", alternateLinks = [], enHref = null, frHref = null }) {
+function renderPage({ title, description, canonicalPath, ogImage, ogImageWidth = 500, ogImageHeight = 500, depth, bodyMain, jsonLd = [], lang = "en", alternateLinks = [], enHref = null, frHref = null, insightsActive = true }) {
   const p = "../".repeat(depth);
   const nav = NAV[lang];
   const canonical = `${SITE_URL}${canonicalPath}`;
@@ -316,7 +316,7 @@ function renderPage({ title, description, canonicalPath, ogImage, ogImageWidth =
         <a href="${p}index.html">${nav.home}</a>
         <a href="${p}what-we-do.html">${nav.whatWeDo}</a>
         <a href="${p}our-work.html">${nav.ourWork}</a>
-        <a href="${insightsHref}" class="is-active">${nav.insights}</a>
+        <a href="${insightsHref}"${insightsActive ? ' class="is-active"' : ""}>${nav.insights}</a>
         <a href="${p}about.html">${nav.about}</a>
         <a href="${BOOKING_URL}" class="nav-cta">${nav.bookCall}</a>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -1444,6 +1444,131 @@ renderStoreSection("en", publishedProducts, publishedProductsFr);
 if (publishedProductsFr.length) renderStoreSection("fr", publishedProductsFr, publishedProducts);
 
 // ---------------------------------------------------------------------------
+// Dedicated video watch pages
+// ---------------------------------------------------------------------------
+const VIDEOS = [
+  {
+    slug: "ai-skills-narrated-video-reports",
+    file: "/assets/videos/ai-skills-narrated-video-reports.mp4",
+    thumbnail: "/assets/images/insights/ai-skills-narrated-video-reports.jpg",
+    width: 1200, height: 676, duration: 148,
+    en: {
+      title: "Three AI Skills Behind Our Narrated Video Reports",
+      description: "See how evidence, a consent-based cloned voice and animation turn a monthly report into a narrated film.",
+      note: "The narration is an AI-generated voice, cloned from our founder's voice with recorded consent.",
+      related: "/insights/ai/ai-skills-narrated-video-reports/",
+      relatedLabel: "Read the article",
+    },
+    fr: {
+      title: "Trois compétences IA derrière nos rapports vidéo narrés",
+      description: "Découvrez comment les preuves, une voix clonée avec consentement et l'animation transforment un rapport mensuel en film narré.",
+      note: "La vidéo est en anglais. La narration est une voix générée par IA, clonée à partir de la voix de notre fondateur avec un consentement enregistré.",
+      related: "/fr/insights/ai/ai-skills-narrated-video-reports/",
+      relatedLabel: "Lire l'article",
+    },
+  },
+  {
+    slug: "automated-video-reports",
+    file: "/assets/videos/automated-video-reports.mp4",
+    thumbnail: "/assets/images/services/video-reports-cover.jpg",
+    width: 1200, height: 676, duration: 84,
+    en: {
+      title: "Automated Video Reports",
+      description: "Discover how ROBUST CODE turns business data into narrated, animated video reports.",
+      note: "This video was made with the same pipeline. Narration: AI-generated voice, cloned with recorded consent.",
+      related: "/what-we-do/video-reports.html",
+      relatedLabel: "Discover the service",
+    },
+    fr: {
+      title: "Rapports vidéo automatisés",
+      description: "Découvrez comment ROBUST CODE transforme les données d'entreprise en rapports vidéo narrés et animés.",
+      note: "Cette vidéo a été réalisée avec le même pipeline. Narration : voix générée par IA, clonée avec consentement enregistré.",
+      related: "/what-we-do/video-reports.html",
+      relatedLabel: "Découvrir le service",
+    },
+  },
+  {
+    slug: "rem-salon-edition-demo",
+    file: "/assets/videos/rem-salon-edition-demo.mp4",
+    thumbnail: "/assets/images/rem-salon/demo-poster.jpg",
+    width: 1280, height: 720, duration: 151,
+    en: {
+      title: "REM Salon Edition: Demonstration",
+      description: "Watch a demonstration of salon management from online booking to payroll using a fictional salon.",
+      note: "Video narrated in French. Narration: AI-generated voice, cloned with consent. All salon names, prices and figures are examples.",
+      related: "/what-we-do/rem-salon-edition.html",
+      relatedLabel: "Discover REM Salon Edition",
+    },
+    fr: {
+      title: "REM édition salon : démonstration",
+      description: "Découvrez une démonstration de gestion de salon, de la réservation en ligne aux salaires, avec un salon fictif.",
+      note: "Vidéo commentée en français. Narration : voix générée par IA, clonée avec consentement. Les noms, prix et chiffres du salon sont fictifs.",
+      related: "/what-we-do/rem-salon-edition.html",
+      relatedLabel: "Découvrir REM édition salon",
+    },
+  },
+  {
+    slug: "robust-clip-presentation",
+    file: "/assets/videos/robust-clip-presentation.mp4",
+    thumbnail: "/assets/images/services/robust-clip-presentation-poster.jpg",
+    width: 1280, height: 720, duration: 99,
+    en: {
+      title: "Robust Clip: Product Presentation",
+      description: "See how Robust Clip turns long videos into short clips ready to review and share.",
+      note: "Narration: AI-generated voice, cloned with consent.",
+      related: "/what-we-do/rc-studio.html",
+      relatedLabel: "Discover RC Studio",
+    },
+    fr: {
+      title: "Robust Clip : présentation du produit",
+      description: "Découvrez comment Robust Clip transforme des vidéos longues en clips courts à vérifier et partager.",
+      note: "Vidéo en anglais. Narration : voix générée par IA, clonée avec consentement.",
+      related: "/what-we-do/rc-studio.html",
+      relatedLabel: "Découvrir RC Studio",
+    },
+  },
+];
+
+const videoSitemapEntries = [];
+for (const video of VIDEOS) {
+  for (const lang of ["en", "fr"]) {
+    const copy = video[lang];
+    const enHref = `/videos/${video.slug}/`;
+    const frHref = `/fr/videos/${video.slug}/`;
+    const canonicalPath = lang === "fr" ? frHref : enHref;
+    writeFile(
+      `${canonicalPath.slice(1)}index.html`,
+      renderPage({
+        title: `${copy.title} | ROBUST CODE`,
+        description: copy.description,
+        canonicalPath,
+        ogImage: `${SITE_URL}${video.thumbnail}`,
+        ogImageWidth: video.width,
+        ogImageHeight: video.height,
+        depth: lang === "fr" ? 3 : 2,
+        lang,
+        enHref,
+        frHref,
+        alternateLinks: [{ hreflang: "en", href: enHref }, { hreflang: "fr", href: frHref }, { hreflang: "x-default", href: enHref }],
+        insightsActive: false,
+        bodyMain: `<section class="section">
+      <div class="container watch-video">
+        <h1>${esc(copy.title)}</h1>
+        <p class="text-soft">${esc(copy.description)}</p>
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="${video.thumbnail}">
+          <source src="${video.file}" type="video/mp4">
+        </video>
+        <p class="text-soft">${esc(copy.note)}</p>
+        <a href="${copy.related}">${esc(copy.relatedLabel)}</a>
+      </div>
+    </section>`,
+      })
+    );
+    videoSitemapEntries.push({ loc: canonicalPath, changefreq: "monthly", priority: "0.7", video, copy });
+  }
+}
+
+// ---------------------------------------------------------------------------
 // sitemap.xml
 // ---------------------------------------------------------------------------
 function insightsSitemapEntries(lang, published) {
@@ -1488,17 +1613,24 @@ const sitemapUrls = [
   ...(publishedFr.length ? insightsSitemapEntries("fr", publishedFr) : []),
   ...storeSitemapEntries("en", publishedProducts),
   ...(publishedProductsFr.length ? storeSitemapEntries("fr", publishedProductsFr) : []),
+  ...videoSitemapEntries,
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${sitemapUrls
   .map(
     (u) => `  <url>
     <loc>${SITE_URL}${u.loc}</loc>
 ${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ""}    <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
-  </url>`
+${u.video ? `    <video:video>
+      <video:thumbnail_loc>${SITE_URL}${esc(u.video.thumbnail)}</video:thumbnail_loc>
+      <video:title>${esc(u.copy.title)}</video:title>
+      <video:description>${esc(u.copy.description)}</video:description>
+      <video:content_loc>${SITE_URL}${esc(u.video.file)}</video:content_loc>
+      <video:duration>${u.video.duration}</video:duration>
+    </video:video>\n` : ""}  </url>`
   )
   .join("\n")}
 </urlset>
@@ -1513,7 +1645,7 @@ writeFile("sitemap.xml", sitemapXml);
 // would otherwise stay online forever. Everything under these folders is
 // generated by this script; only the generated file names are ever removed,
 // and nothing is removed when the build reported content errors.
-const GENERATED_ROOTS = ["insights", "fr/insights", "store", "fr/store", "tools"];
+const GENERATED_ROOTS = ["insights", "fr/insights", "store", "fr/store", "tools", "videos", "fr/videos"];
 const GENERATED_NAMES = new Set(["index.html", "index.json"]);
 const removedFiles = [];
 

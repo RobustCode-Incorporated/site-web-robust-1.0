@@ -1,5 +1,22 @@
 /* Insights / Tools content engine — reuses design tokens from styles.css */
 
+.watch-video {
+  max-width: 1000px;
+}
+.watch-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  background: #000;
+  border-radius: 12px;
+}
+.watch-video > a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent-teal);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

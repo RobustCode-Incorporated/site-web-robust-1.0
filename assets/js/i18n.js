@@ -6,6 +6,7 @@ const translations = {
   en: {
     common: {
       cta: { bookDemo: "Book a demo", bookCall: "Book a call", bookVideoDemo: "Book a video demo" },
+      video: { watch: "Watch on a dedicated page" },
       salesCta: { eyebrow: "Talk to sales", title: "A project in mind? Let's talk for 30 minutes.", desc: "Pick a time that suits you. You get a confirmation and a short preparation page, and we come prepared.", topic: "Book a call on this topic", general: "Book a sales call" },
       nav: {
         home: "Home",
@@ -604,6 +605,7 @@ const translations = {
   fr: {
     common: {
       cta: { bookDemo: "Réserver une démo", bookCall: "Réserver un appel", bookVideoDemo: "Réserver une démo en visio" },
+      video: { watch: "Voir sur la page vidéo" },
       salesCta: { eyebrow: "Parler à un commercial", title: "Un projet en tête ? Parlons-en 30 minutes.", desc: "Choisissez le moment qui vous convient. Vous recevez une confirmation et une courte page de préparation, et nous arrivons préparés.", topic: "Réserver un appel sur ce sujet", general: "Réserver un appel commercial" },
       nav: {
         home: "Accueil",
@@ -1276,11 +1278,14 @@ function getLanguageRoute(pathname, lang) {
     if (pathname === "/store" || pathname.startsWith("/store/")) {
       return `/fr${pathname}`;
     }
+    if (pathname.startsWith("/videos/")) {
+      return `/fr${pathname}`;
+    }
   } else {
     if (pathname === "/fr" || pathname === "/fr/") {
       return "/";
     }
-    if (pathname.startsWith("/fr/insights") || pathname.startsWith("/fr/store")) {
+    if (pathname.startsWith("/fr/insights") || pathname.startsWith("/fr/store") || pathname.startsWith("/fr/videos/")) {
       return pathname.slice(3);
     }
   }

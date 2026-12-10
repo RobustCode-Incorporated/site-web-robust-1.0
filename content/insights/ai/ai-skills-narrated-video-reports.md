@@ -27,6 +27,8 @@ cta:
   <source src="/assets/videos/ai-skills-narrated-video-reports.mp4" type="video/mp4">
 </video>
 
+[Watch on a dedicated page](/videos/ai-skills-narrated-video-reports/)
+
 *The narration in this video is an AI-generated voice, cloned from our founder's voice with recorded consent.*
 
 ## The short version
