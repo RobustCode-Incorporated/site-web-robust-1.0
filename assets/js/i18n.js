@@ -1208,6 +1208,10 @@ function detectLang() {
   const fromUrl = params.get("lang");
   if (fromUrl && SUPPORTED_LANGS.includes(fromUrl)) return fromUrl;
 
+  if (window.location.pathname === "/fr" || window.location.pathname.startsWith("/fr/")) {
+    return "fr";
+  }
+
   const stored = window.localStorage.getItem(STORAGE_KEY);
   if (stored && SUPPORTED_LANGS.includes(stored)) return stored;
 
@@ -1251,10 +1255,34 @@ function setLang(lang) {
   window.localStorage.setItem(STORAGE_KEY, lang);
 
   const url = new URL(window.location.href);
-  url.searchParams.set("lang", lang);
-  window.history.replaceState({}, "", url);
+  url.searchParams.delete("lang");
+  const route = getLanguageRoute(url.pathname, lang);
+  if (route !== url.pathname) {
+    url.pathname = route;
+    window.location.assign(url);
+    return;
+  }
 
   applyTranslations(lang);
+}
+
+function getLanguageRoute(pathname, lang) {
+  if (lang === "fr") {
+    if (pathname === "/insights" || pathname.startsWith("/insights/")) {
+      return `/fr${pathname}`;
+    }
+    if (pathname === "/store" || pathname.startsWith("/store/")) {
+      return `/fr${pathname}`;
+    }
+  } else {
+    if (pathname === "/fr" || pathname === "/fr/") {
+      return "/";
+    }
+    if (pathname.startsWith("/fr/insights") || pathname.startsWith("/fr/store")) {
+      return pathname.slice(3);
+    }
+  }
+  return pathname;
 }
 
 function initLanguageSwitcher() {
@@ -1264,6 +1292,18 @@ function initLanguageSwitcher() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  applyTranslations(detectLang());
+  const lang = detectLang();
+  window.localStorage.setItem(STORAGE_KEY, lang);
+
+  const route = getLanguageRoute(window.location.pathname, lang);
+  if (route !== window.location.pathname) {
+    const url = new URL(window.location.href);
+    url.pathname = route;
+    url.searchParams.delete("lang");
+    window.location.replace(url);
+    return;
+  }
+
+  applyTranslations(lang);
   initLanguageSwitcher();
 });

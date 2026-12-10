@@ -483,7 +483,7 @@ function relatedToolsBlock(current, tools, depth, lang) {
     <h2>${T[lang].freeTool}</h2>
     <ul class="related-tools-list">
       ${matches
-        .map((t) => `<li><a href="${p}tools/${t.slug}/index.html" data-cta="cta_click">${esc(t.title)}: ${esc(t.description)}</a></li>`)
+        .map((t) => `<li><a href="/tools/${t.slug}/" data-cta="cta_click">${esc(t.title)}: ${esc(t.description)}</a></li>`)
         .join("")}
     </ul>
   </section>`;
@@ -1000,7 +1000,7 @@ writeFile(
         <ul class="article-grid">
           ${tools
             .map(
-              (t) => `<li class="article-card"><a href="tools/${t.slug}/index.html" style="margin-left:-1px"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></a></li>`
+              (t) => `<li class="article-card"><a href="/tools/${t.slug}/" style="margin-left:-1px"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></a></li>`
             )
             .join("")}
         </ul>

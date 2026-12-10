@@ -1,0 +1,45 @@
+{
+  "redirects": [
+    {
+      "source": "/tools/index.html",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tools/roi-calculator/index.html",
+      "destination": "/tools/roi-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tools/project-success-checklist/index.html",
+      "destination": "/tools/project-success-checklist/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tools/:path*",
+      "destination": "/tools/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/index.html",
+      "destination": "/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "robust-code.com"
+        }
+      ],
+      "destination": "https://www.robust-code.com/:path*",
+      "permanent": true
+    }
+  ]
+}
