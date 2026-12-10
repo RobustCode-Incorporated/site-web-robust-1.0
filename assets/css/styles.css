@@ -46,6 +46,30 @@ body {
   z-index: -1;
 }
 
+.data-stream-section,
+.sales-cta-section,
+.about-vision-portal {
+  isolation: isolate;
+}
+
+.data-stream-section,
+.sales-cta-section {
+  overflow: hidden;
+  position: relative;
+}
+
+.data-stream-section {
+  background: #000;
+}
+
+.data-stream-section > .data-stream-canvas,
+.sales-cta-section > .data-stream-canvas,
+.about-vision-portal > .data-stream-canvas {
+  height: 100%;
+  position: absolute;
+  width: 100%;
+}
+
 /* ---- RC-CORE: pinned REM/RCM panel stack ---- */
 
 .core-software-showroom {

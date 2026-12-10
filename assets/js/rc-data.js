@@ -11,15 +11,7 @@
    ticker sitewide there, so depth/speed are read here purely through
    size, opacity, and streak length instead. */
 (function () {
-  function initDataStream() {
-    var canvas = document.getElementById("data-stream-canvas");
-    if (!canvas) return;
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      canvas.remove();
-      return;
-    }
-
+  function initDataStream(canvas, section) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -48,14 +40,17 @@
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = section ? section.clientWidth : window.innerWidth;
+      height = section ? section.clientHeight : window.innerHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     window.addEventListener("resize", resize);
+    if (section && window.ResizeObserver) {
+      new window.ResizeObserver(resize).observe(section);
+    }
 
     // Scroll velocity feeds the stream speed: a burst of scrolling ramps
     // it up, then it eases back down to idle once movement stops.
@@ -72,9 +67,12 @@
     );
 
     var lastTime = performance.now();
+    var active = !section || !window.IntersectionObserver;
+    var frameId = null;
 
     function draw(now) {
-      requestAnimationFrame(draw);
+      frameId = null;
+      if (!active) return;
       var dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
@@ -124,12 +122,29 @@
         p.prevScreenX = screenX;
         p.prevScreenY = screenY;
       }
+      frameId = requestAnimationFrame(draw);
     }
 
-    requestAnimationFrame(draw);
+    if (section && window.IntersectionObserver) {
+      new window.IntersectionObserver(function (entries) {
+        var visible = entries[0].isIntersecting;
+        if (visible && !active) {
+          active = true;
+          lastTime = performance.now();
+          frameId = requestAnimationFrame(draw);
+        } else if (!visible) {
+          active = false;
+          if (frameId !== null) cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+      }).observe(section);
+    } else {
+      frameId = requestAnimationFrame(draw);
+    }
   }
 
   function initFocusReveal() {
+    if (!document.body.classList.contains("page-immersive-dark")) return;
     if (typeof window.gsap === "undefined" || !window.ScrollTrigger) return;
     var gsap = window.gsap;
     gsap.registerPlugin(window.ScrollTrigger);
@@ -161,7 +176,19 @@
   }
 
   function init() {
-    initDataStream();
+    var canvas = document.getElementById("data-stream-canvas");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (canvas) canvas.remove();
+    } else {
+      if (canvas) initDataStream(canvas, null);
+      document.querySelectorAll(".data-stream-section, .sales-cta-section, .about-vision-portal").forEach(function (section) {
+        var backdrop = document.createElement("canvas");
+        backdrop.className = "data-stream-canvas";
+        backdrop.setAttribute("aria-hidden", "true");
+        section.prepend(backdrop);
+        initDataStream(backdrop, section);
+      });
+    }
     initFocusReveal();
   }
 
